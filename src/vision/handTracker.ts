@@ -620,10 +620,12 @@ export class HandTrackerService {
   async init(): Promise<void> {
     if (this.landmarker) return;
 
-    const vision = await FilesetResolver.forVisionTasks('/mediapipe/wasm');
+    const vision = await FilesetResolver.forVisionTasks(
+      `${import.meta.env.BASE_URL}mediapipe/wasm`
+    );
     this.landmarker = await HandLandmarker.createFromOptions(vision, {
       baseOptions: {
-        modelAssetPath: '/models/hand_landmarker.task',
+        modelAssetPath: `${import.meta.env.BASE_URL}models/hand_landmarker.task`,
         delegate: 'GPU',
       },
       runningMode: 'VIDEO',
